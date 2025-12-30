@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Products\Tables;
 
 use App\Enums\ProductStatusEnum;
+use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
@@ -10,6 +11,7 @@ use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Forms\Components\DatePicker;
 use Filament\Tables\Columns\CheckboxColumn;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\SelectColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\TextInputColumn;
@@ -32,12 +34,17 @@ class ProductsTable
                     ->money('INR', true)
                     ->sortable()
                     ->alignCenter(),
-                SelectColumn::make('status')->options(ProductStatusEnum::class),
+                SelectColumn::make('status')
+                    ->options(ProductStatusEnum::class),
                 CheckboxColumn::make('is_active'),
-                // ImageColumn::make('image'),
+                ImageColumn::make('image')
+                    ->disk("public")
+                    ->visibility('public')
+                    ->circular(),
                 TextColumn::make('category.name')
                     ->label('Category name'),
-                TextColumn::make('tags.name')->badge(),
+                TextColumn::make('tags.name')
+                    ->badge(),
                 TextColumn::make('created_at')
                     ->date()
                     ->sortable(),
@@ -46,6 +53,7 @@ class ProductsTable
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->defaultGroup('category.name')
             ->filters([
                 SelectFilter::make('status')->options(ProductStatusEnum::class),
                 SelectFilter::make('category_id')->relationship('category', 'name'),
@@ -72,9 +80,11 @@ class ProductsTable
                     }),
             ], layout: FiltersLayout::AboveContent)
             ->recordActions([
-                ViewAction::make(),
-                EditAction::make(),
-                DeleteAction::make()
+                ActionGroup::make([
+                    ViewAction::make(),
+                    EditAction::make(),
+                    DeleteAction::make()
+                ]),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
