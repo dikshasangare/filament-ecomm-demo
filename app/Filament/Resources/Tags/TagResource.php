@@ -22,6 +22,22 @@ class TagResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedTag;
 
+    protected static ?string $recordTitleAttribute = 'name';
+
+    protected static string|\UnitEnum|null $navigationGroup = "Master";
+
+    protected static ?int $navigationSort = 3;
+
+    public static function getNavigationBadge(): ?string
+    {
+        return Tag::count();
+    }
+
+    public static function getNavigationBadgeColor(): string|array|null
+    {
+        return "info";
+    }
+
     public static function form(Schema $schema): Schema
     {
         return $schema

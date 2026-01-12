@@ -35,25 +35,31 @@ class ProductsTable
                     ->sortable()
                     ->alignCenter(),
                 SelectColumn::make('status')
-                    ->options(ProductStatusEnum::class),
-                CheckboxColumn::make('is_active'),
+                    ->options(ProductStatusEnum::class)
+                    ->toggleable(),
+                CheckboxColumn::make('is_active')
+                    ->toggleable(),
                 ImageColumn::make('image')
                     ->disk("public")
                     ->visibility('public')
-                    ->circular(),
+                    ->circular()
+                    ->toggleable(),
                 TextColumn::make('category.name')
                     ->label('Category name'),
                 TextColumn::make('tags.name')
-                    ->badge(),
+                    ->badge()
+                    ->toggleable(),
                 TextColumn::make('created_at')
                     ->date()
-                    ->sortable(),
+                    ->sortable()
+                    ->toggleable(),
                 TextColumn::make('updated_at')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
-            ->defaultGroup('category.name')
+            ->defaultSort('id', 'desc')
+            // ->defaultGroup('category.name')
             ->filters([
                 SelectFilter::make('status')->options(ProductStatusEnum::class),
                 SelectFilter::make('category_id')->relationship('category', 'name'),
