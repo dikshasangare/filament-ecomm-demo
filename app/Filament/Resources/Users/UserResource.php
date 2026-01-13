@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Users;
 
+use App\Filament\Resources\Users\Pages\AssignUserPermissions;
 use App\Filament\Resources\Users\Pages\CreateUser;
 use App\Filament\Resources\Users\Pages\EditUser;
 use App\Filament\Resources\Users\Pages\ListUsers;
@@ -26,6 +27,8 @@ class UserResource extends Resource
 
     protected static ?int $navigationSort = 1;
 
+    protected static bool $shouldRegisterNavigation = true;
+
     public static function getNavigationBadge(): ?string
     {
         return User::count();
@@ -34,6 +37,11 @@ class UserResource extends Resource
     public static function getNavigationBadgeColor(): string|array|null
     {
         return "info";
+    }
+
+    public static function canAccessRolesTab(): bool
+    {
+        return false;
     }
 
     public static function form(Schema $schema): Schema
@@ -65,6 +73,7 @@ class UserResource extends Resource
             'create' => CreateUser::route('/create'),
             'view' => ViewUser::route('/{record}'),
             'edit' => EditUser::route('/{record}/edit'),
+            'assign-permissions' => AssignUserPermissions::route('/{record}/permissions'),
         ];
     }
 }

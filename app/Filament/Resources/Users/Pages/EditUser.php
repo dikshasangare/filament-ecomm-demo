@@ -18,4 +18,9 @@ class EditUser extends EditRecord
             DeleteAction::make(),
         ];
     }
+
+    public static function canAccessRolesTab(): bool
+    {
+        return false;
+    }
 }

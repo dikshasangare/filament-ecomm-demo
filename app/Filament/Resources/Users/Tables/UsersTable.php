@@ -2,12 +2,17 @@
 
 namespace App\Filament\Resources\Users\Tables;
 
+use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use App\Models\User;
+use Spatie\Permission\Models\Permission;
+use Filament\Forms\Components\CheckboxList;
+use Filament\Notifications\Notification;
 
 class UsersTable
 {
@@ -37,11 +42,18 @@ class UsersTable
             ->recordActions([
                 ViewAction::make(),
                 EditAction::make(),
+
+                Action::make('add_permission')
+                    ->label('Add Permission')
+                    ->icon('heroicon-o-shield-check')
+                    ->color('warning')
+                    ->url(fn(User $record): string => route('filament.admin.resources.users.assign-permissions', $record)),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),
                 ]),
+
             ]);
     }
 }
